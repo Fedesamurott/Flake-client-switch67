@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11151d">
+<meta name="description" content="Flake Client - companion app per Minecraft Bedrock">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<title>Flake Client</title>
+<style>
+:root{--bg:#0e1219;--panel:#171e29;--panel2:#202a38;--text:#f4f7fb;--muted:#9ba9ba;--cyan:#69d9f5;--line:#2b394b;--accent:#69d9f5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#183747 0,transparent 35%),var(--bg);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:18px 18px 12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;background:#0e1219ed;backdrop-filter:blur(14px);z-index:5;border-bottom:1px solid #263241}
+.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#fff,#a9b5c3 48%,#26303e 49%,#101722);display:grid;place-items:center;box-shadow:0 0 24px #69d9f533}
+.logo svg{width:35px;height:35px}.brand{font-size:20px;font-weight:850;letter-spacing:.4px}.sub{color:var(--muted);font-size:12px;margin-top:1px}
+main{max-width:760px;margin:auto;padding:18px 16px 100px}.hero{padding:23px;border:1px solid #355064;border-radius:25px;background:linear-gradient(135deg,#1d3542,#19222e 65%);box-shadow:0 12px 40px #0003}
+.badge{display:inline-block;padding:6px 10px;border-radius:99px;background:#69d9f51a;color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:1px}
+h1{font-size:30px;line-height:1.05;margin:14px 0 8px}.hero p{color:#c1ceda;margin:0;line-height:1.5}.section-title{font-size:17px;margin:25px 2px 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:17px;text-align:left;color:var(--text);min-height:118px;cursor:pointer;transition:.15s}.card:active{transform:scale(.98)}.ico{font-size:25px;margin-bottom:10px}.card strong{display:block;font-size:15px}.card small{display:block;color:var(--muted);font-size:12px;margin-top:5px;line-height:1.35}
+.page{display:none}.page.active{display:block}.back{border:0;background:transparent;color:var(--cyan);font-size:15px;padding:5px 0 17px;cursor:pointer}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.box h3{margin:0 0 8px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+input,select{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#0e151f;color:var(--text);margin:6px 0 12px;font:inherit}
+button.primary,.action{border:0;border-radius:12px;background:var(--accent);color:#08202a;font-weight:800;padding:12px 16px;cursor:pointer}.action{background:var(--panel2);color:var(--text);border:1px solid var(--line);margin:4px 4px 4px 0}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.server{padding:12px;background:#101721;border-radius:12px;margin-top:9px;display:flex;justify-content:space-between;gap:10px;align-items:center}.server small{color:var(--muted);display:block}.avatar{height:170px;border:1px dashed #496176;border-radius:18px;display:grid;place-items:center;background:#101721;margin:12px 0;color:var(--muted);overflow:hidden}.avatar img{max-height:100%;max-width:100%;object-fit:contain}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111822ed;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:9px 10px calc(9px + env(safe-area-inset-bottom))}nav button{flex:1;max-width:180px;background:none;border:0;color:var(--muted);font-size:11px;padding:5px;cursor:pointer}nav button span{display:block;font-size:20px;margin-bottom:2px}nav button.selected{color:var(--cyan)}
+.note{border-left:3px solid var(--cyan);padding:10px 12px;background:#69d9f510;border-radius:0 10px 10px 0;color:#c7d4df;font-size:13px;line-height:1.5}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}main{padding-top:25px}.hero{padding:30px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo"><svg viewBox="0 0 100 100" fill="none" stroke="#142331" stroke-width="7" stroke-linecap="round"><path d="M50 8v84M14 29l72 42M14 71l72-42M50 8l-9 12m9-12 9 12M50 92l-9-12m9 12 9-12M14 29l15 1m-15-1 5 14M86 71l-15-1m15 1-5-14M14 71l15-1m-15 1 5-14M86 29l-15 1m15-1-5 14"/></svg></div>
+<div><div class="brand">FLAKE CLIENT</div><div class="sub">BEDROCK COMPANION · VERSIONE 1.0</div></div>
+</header>
+<main>
+<section id="home" class="page active">
+<div class="hero"><span class="badge">❄︎ WELCOME</span><h1>Il tuo mondo.<br>Il tuo Flake.</h1><p>Un compagno per organizzare server, skin e impostazioni di Minecraft Bedrock.</p></div>
+<div class="section-title">Funzioni principali</div>
+<div class="grid">
+<button class="card" onclick="showPage('esp')"><div class="ico">👁️</div><strong>Block ESP</strong><small>Area informativa e note sugli strumenti</small></button>
+<button class="card" onclick="showPage('xray')"><div class="ico">💎</div><strong>X-Ray</strong><small>Informazioni e compatibilità</small></button>
+<button class="card" onclick="showPage('fly')"><div class="ico">🪽</div><strong>Fly</strong><small>Informazioni sulla funzione</small></button>
+<button class="card" onclick="showPage('skins')"><div class="ico">🎨</div><strong>Skin Changer</strong><small>Anteprima immagini skin</small></button>
+<button class="card" onclick="showPage('servers')"><div class="ico">🌐</div><strong>Join Servers</strong><small>Salva IP e porte dei server</small></button>
+<button class="card" onclick="showPage('settings')"><div class="ico">⚙️</div><strong>Settings</strong><small>Personalizza Flake Client</small></button>
+</div>
+</section>
+<section id="esp" class="page"><button class="back" onclick="goBack()">← Indietro</button><h2>👁️ Block ESP</h2><div class="box"><h3>Strumento non disponibile su Switch</h3><p class="muted">Questa schermata è una sezione dimostrativa. Un'app Android esterna non può modificare la grafica o i dati interni di Minecraft su Nintendo Switch.</p></div></section>
+<section id="xray" class="page"><button class="back" onclick="goBack()">← Indietro</button><h2>💎 X-Ray</h2><div class="box"><h3>Compatibilità</h3><p class="muted">Flake Client non può attivare X-Ray in Minecraft su Nintendo Switch. Le modifiche di questo tipo richiedono supporto del gioco o contenuti compatibili installati nella piattaforma stessa.</p></div></section>
+<section id="fly" class="page"><button class="back" onclick="goBack()">← Indietro</button><h2>🪽 Fly</h2><div class="box"><h3>Compatibilità</h3><p class="muted">Questa app non può cambiare le regole di gioco o attivare il volo su Switch. La schermata è presente come parte dell'interfaccia Flake.</p></div></section>
+<section id="skins" class="page"><button class="back" onclick="goBack()">← Indietro</button><h2>🎨 Skin Changer</h2><div class="box"><h3>Anteprima skin</h3><p class="muted">Scegli un'immagine PNG dal tablet per visualizzarla qui.</p><div class="avatar" id="preview">La tua skin apparirà qui</div><input id="skinFile" type="file" accept="image/png,image/jpeg" onchange="previewSkin(event)"><button class="primary" onclick="document.getElementById('skinFile').click()">Scegli immagine</button><p class="muted">L'immagine viene mostrata in anteprima. Non viene importata automaticamente in Minecraft su Nintendo Switch.</p></div></section>
+<section id="servers" class="page"><button class="back" onclick="goBack()">← Indietro</button><h2>🌐 Join Servers</h2><div class="box"><h3>Aggiungi server</h3><label class="muted">Nome</label><input id="sname" placeholder="Il mio server"><label class="muted">Indirizzo IP / dominio</label><input id="sip" placeholder="play.esempio.net"><label class="muted">Porta</label><input id="sport" type="number" placeholder="19132" value="19132"><button class="primary" onclick="addServer()">＋ Salva server</button><p class="muted">La lista viene salvata su questo dispositivo. Per collegarti da Switch, inserisci i dati nella schermata Server di Minecraft, se il server è compatibile.</p></div><div class="section-title">I miei server</div><div id="serverList"></div></section>
+<section id="settings" class="page"><button class="back" onclick="goBack()">← Indietro</button><h2>⚙️ Settings</h2><div class="box"><h3>Aspetto</h3><label class="muted">Colore accento</label><select id="accent" onchange="setAccent(this.value)"><option value="#69d9f5">Celeste Flake</option><option value="#ffffff">Bianco</option><option value="#9b8cff">Viola</option><option value="#75e0a1">Verde</option></select><label class="muted">Effetti</label><select id="effects"><option>Attivi</option><option>Ridotti</option></select></div><div class="box"><h3>App</h3><p class="muted">Flake Client · Versione 1.0 · Companion per Minecraft Bedrock</p><button class="action" onclick="alert('Stai usando la versione 1.0 di Flake Client.')">Controlla aggiornamenti</button></div><div class="note">Nota: Flake Client è un'app companion indipendente. Non modifica Minecraft, non aggiorna il gioco e non può installare contenuti direttamente su Nintendo Switch.</div></section>
+</main>
+<nav><button class="selected" id="nav-home" onclick="showPage('home')"><span>⌂</span>Home</button><button id="nav-servers" onclick="showPage('servers')"><span>🌐</span>Server</button><button id="nav-skins" onclick="showPage('skins')"><span>🎨</span>Skin</button><button id="nav-settings" onclick="showPage('settings')"><span>⚙️</span>Settings</button></nav>
+<script>
+let current='home', previous='home';
+function showPage(id){if(id!==current)previous=current;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');current=id;document.querySelectorAll('nav button').forEach(b=>b.classList.remove('selected'));let n=document.getElementById('nav-'+id);if(n)n.classList.add('selected');window.scrollTo(0,0);if(id==='servers')renderServers()}
+function goBack(){showPage(previous==='home'?'home':previous)}
+function getServers(){try{return JSON.parse(localStorage.getItem('flakeServers')||'[]')}catch(e){return []}}
+function addServer(){let name=document.getElementById('sname').value.trim(),ip=document.getElementById('sip').value.trim(),port=document.getElementById('sport').value.trim()||'19132';if(!name||!ip){alert('Inserisci almeno nome e indirizzo del server.');return}let a=getServers();a.push({name,ip,port});localStorage.setItem('flakeServers',JSON.stringify(a));document.getElementById('sname').value='';document.getElementById('sip').value='';renderServers()}
+function renderServers(){let el=document.getElementById('serverList'),a=getServers();el.innerHTML=a.length?'':'<p class="muted">Non hai ancora salvato server.</p>';a.forEach((s,i)=>{let d=document.createElement('div');d.className='server';let info=document.createElement('div');info.innerHTML='<strong></strong><small></small>';info.children[0].textContent=s.name;info.children[1].textContent=s.ip+':'+s.port;let b=document.createElement('button');b.className='action';b.textContent='✕';b.onclick=()=>{a.splice(i,1);localStorage.setItem('flakeServers',JSON.stringify(a));renderServers()};d.append(info,b);el.append(d)})}
+function previewSkin(e){let f=e.target.files[0];if(!f)return;let u=URL.createObjectURL(f);document.getElementById('preview').innerHTML='';let img=document.createElement('img');img.src=u;document.getElementById('preview').append(img)}
+function setAccent(v){document.documentElement.style.setProperty('--accent',v);localStorage.setItem('flakeAccent',v)}
+let saved=localStorage.getItem('flakeAccent');if(saved){document.getElementById('accent').value=saved;setAccent(saved)}
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+renderServers();
+</script>
+</body></html>
